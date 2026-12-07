@@ -21,6 +21,12 @@ Revue du 27 novembre 2026 sur le commit `fad53f3`. Les vérifications ont utilis
 - Une recherche ciblée dans les 100 objets texte des 48 commits accessibles n’a remonté aucun marqueur parmi les cinq familles recherchées. Clés privées, jetons GitHub, identifiants de clés AWS, clés Supabase secrètes et JWT. La vérification des paramètres hébergés, des journaux CI et des autres formats de secrets reste à compléter.
 - Les deux workflows fixent désormais leurs actions à des SHA Git. Seul le job de déploiement Pages reçoit les droits de publication et ce job est réservé à `main`. La validation des protections GitHub du projet et des droits d’administration reste à faire.
 
+## Durcissements vérifiés en recette
+
+La migration 018 borne la soumission par membre confirmé à dix signalements sur 24 heures. Les clients n’écrivent que l’auteur, la cible éventuelle et un motif. Les rôles d’administration et le traitement des signalements passent par la procédure approuvée. Le contrôle SQL dédié couvre les droits, la forme des motifs, le quota et la possibilité de signaler un membre bloqué.
+
+Le build ajoute une politique de sécurité du contenu à chaque page. En mode minimal, la page bêta limite ses connexions au site et à l’origine Supabase configurée. L’annuaire externe de la démo fait partie de la liste de destinations de la démo. Les pages de conditions et de confidentialité n’exécutent aucun script et n’ouvrent aucune connexion sortante avec le code de page. Les en-têtes Vercel couvrent aussi le type de contenu, le référent et l’intégration en cadre. Vérifier les en-têtes effectifs sur la cible hébergée.
+
 ## Décision avant l’ouverture
 
 | Priorité | Vérification à réaliser sur un environnement pilote isolé | Preuve à joindre | Responsable à désigner |

@@ -13,7 +13,8 @@ from urllib.parse import urlsplit
 
 
 STATIC_FILES = {
-    "index.html", "beta.html", "style.css", "app.js", "beta.js", "beta-config.js",
+    "index.html", "beta.html", "conditions.html", "confidentialite.html",
+    "style.css", "atlas.css", "beta-ui.css", "app.js", "beta.js", "beta-config.js",
     "matching.js", "directory.js", "classes.js", "timeline.js", "capsules.js", "pilot-school.js",
 }
 STATIC_TYPES = {

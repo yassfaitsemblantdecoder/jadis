@@ -6,6 +6,8 @@
 - [Données et promotion de l’annuaire](pilot-directory.md)
 - [Données minimales du pilote](pilot-minimum-data.md)
 - [Protection des données et modération](pilot-privacy.md)
+- [Validation des conditions et de la notice](pilot-legal-release.md)
+- [Procédures d’exploitation](pilot-operations.md)
 - [Recette produit](pilot-product.md)
 - [Pilotage et décision d’ouverture](pilot-plan.md)
 

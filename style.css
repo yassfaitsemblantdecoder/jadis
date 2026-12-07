@@ -272,3 +272,39 @@ footer { padding: 12px 20px; border-top: 1px solid var(--rule); }
   padding-inline: 14px;
   border-left: 2px solid var(--blue);
 }
+
+textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 8px;
+  resize: vertical;
+  border: 1px solid var(--control-border);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--white);
+  font: inherit;
+}
+
+textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.legal-page {
+  display: block;
+  width: min(100% - 32px, 770px);
+  margin: 0 auto;
+  padding: 38px 0;
+  overflow-wrap: anywhere;
+}
+.legal-page h1 {
+  margin: 0 0 18px;
+  font-size: clamp(30px, 5vw, 52px);
+}
+.legal-page section { margin-top: 24px; padding-top: 17px; border-top: 1px solid var(--rule); }
+.legal-page h2 { margin: 0 0 10px; font-size: clamp(18px, 3vw, 23px); }
+.legal-page p, .legal-page li { color: var(--muted-ink); line-height: 1.65; }
+.legal-page .legal-status { padding: 13px 15px; border-left: 3px solid var(--yellow); background: var(--panel); }
+.legal-page a, body:has(.legal-page) footer a { color: var(--yellow); }
+body:has(.legal-page) header { flex-wrap: wrap; }
+body:has(.legal-page) header nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }

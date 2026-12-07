@@ -18,6 +18,9 @@ async function api(path, {method='GET', body, prefer, token=session?.access_toke
   const response = await fetch(betaConfig.url + path, {
     method, headers, body:body === undefined ? undefined : JSON.stringify(body),
   });
+  if (response.status === 429 && path.startsWith('/rest/v1/reports')) {
+    throw Error('Limite de signalements atteinte. Le quota se renouvelle sur 24 heures.');
+  }
   if (!response.ok) throw Error('Requête refusée (' + response.status + '). Vérifie ton accès ou reconnecte-toi.');
   return response.status === 204 ? null : await response.json().catch(() => null);
 }

@@ -1,1 +1,108 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jadis — constellation scolaire</title><link rel="stylesheet" href="style.css"></head><body><header><a class="logo" href="./">jadis<span aria-hidden="true">✳&#xfe0e;</span></a><span class="tag">RECONNECTING PEOPLE · DÉMO</span><a href="beta.html">Bêta privée</a><button id="reset">Ma constellation</button></header><main><aside class="left"><small>01 / EXPLORER</small><h1>Nos années ensemble.</h1><label for="search">Trouver un établissement</label><input id="search" placeholder="Nom, ville ou code postal"><div id="schools"></div><label>Référentiel<select id="directory-category"><option value="all">Tous les établissements</option><option value="school">Écoles, collèges, lycées</option><option value="higher">Universités et supérieur</option><option value="closed">Établissements fermés</option></select></label><button id="official-search" type="button">Chercher dans l’annuaire national</button><div id="directory-status" aria-live="polite"></div><div id="directory-results"></div><form id="add"><label>Ajouter à mon parcours<select name="school"></select></label><label>Première année<input type="number" name="start" min="1900" max="2026" value="2001" required></label><label>Dernière année<input type="number" name="end" min="1900" max="2026" value="2006" required></label><button>Ajouter au parcours</button></form></aside><section class="atlas"><div class="toolbar"><span>● CONSTELLATION SCOLAIRE</span><label>Année <select id="year"><option value="">Toutes</option></select></label></div><svg id="graph" viewBox="0 0 800 650" role="group" aria-label="Carte interactive des établissements, classes et personnes fictives"></svg><div class="legend"><span>● Établissement</span><span>◆ Année scolaire</span><span>● Classe</span><span>○ Ancien élève</span></div></section><aside class="right" aria-live="polite" id="detail"></aside></main><footer>Prototype interactif · annuaire réel, personnes fictives · aucune donnée enregistrée</footer><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore les établissements, les années et les anciens élèves fictifs dans la constellation scolaire de Jadis.">
+  <title>Jadis — Constellation scolaire</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body class="demo-page">
+  <a class="skip-link" href="#constellation">Aller à la constellation</a>
+  <header class="masthead">
+    <a class="logo" href="./" aria-label="Jadis, accueil">jadis<span aria-hidden="true">✳&#xfe0e;</span></a>
+    <span class="masthead-line">Reconnecting people</span>
+    <nav aria-label="Navigation principale">
+      <a href="#constellation" aria-current="page">Constellation</a>
+      <a class="invite-link" href="beta.html">Bêta privée <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="demo-main">
+    <section class="atlas-intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Nos années <span>ensemble.</span></h1>
+        <p>Explore les écoles, les classes et les années où vos chemins se sont croisés.</p>
+      </div>
+      <p class="fixture-note"><span aria-hidden="true"></span> Démo · personnes fictives</p>
+    </section>
+
+    <nav class="workbench-jumps" aria-label="Accès rapides à la constellation">
+      <a href="#constellation">Carte</a>
+      <a href="#explorer">Établissements</a>
+      <a href="#detail">Détails</a>
+    </nav>
+
+    <div class="studio">
+      <aside class="left studio-panel" id="explorer" aria-labelledby="explorer-title">
+        <h2 class="panel-heading" id="explorer-title">Établissements</h2>
+        <div class="panel-content">
+          <label for="search">Filtrer les lieux de la démo</label>
+          <input id="search" type="search" placeholder="Ex. Collège des Lilas" autocomplete="off">
+          <div id="schools"></div>
+          <details class="explorer-tool">
+            <summary>Annuaire national</summary>
+            <div class="tool-fields">
+              <p>La requête est envoyée au service public. Saisis un nom d’établissement ou de commune.</p>
+              <label>Établissement ou commune<input id="directory-query" type="search" autocomplete="off" maxlength="100"></label>
+              <label>Périmètre<select id="directory-category">
+                <option value="all">Tous les établissements</option>
+                <option value="school">Écoles, collèges, lycées</option>
+                <option value="higher">Universités et supérieur</option>
+                <option value="closed">Établissements fermés</option>
+              </select></label>
+              <button id="official-search" type="button">Chercher dans l’annuaire</button>
+              <div id="directory-status" aria-live="polite"></div>
+              <div id="directory-results"></div>
+            </div>
+          </details>
+          <details class="explorer-tool">
+            <summary>Modifier mon parcours de démo</summary>
+            <div class="tool-fields">
+              <form id="add">
+                <label>Établissement<select name="school"></select></label>
+                <div class="year-fields">
+                  <label>Première année<input type="number" name="start" min="1900" max="2100" value="2001" required></label>
+                  <label>Dernière année<input type="number" name="end" min="1900" max="2100" value="2006" required></label>
+                </div>
+                <button>Ajouter au parcours</button>
+              </form>
+            </div>
+          </details>
+        </div>
+      </aside>
+
+      <section class="atlas" id="constellation" aria-labelledby="atlas-title">
+        <div class="toolbar">
+          <h2 id="atlas-title"><span aria-hidden="true"></span> Constellation scolaire</h2>
+          <div class="atlas-actions">
+            <label>Année <select id="year"><option value="">Toutes</option></select></label>
+            <button type="button" id="reset">Vue générale</button>
+          </div>
+        </div>
+        <div class="map-field">
+          <svg id="graph" viewBox="0 0 800 650" role="group" aria-label="Carte interactive des établissements, classes et personnes fictives"></svg>
+        </div>
+        <div class="legend" aria-label="Légende">
+          <span><i class="legend-school" aria-hidden="true"></i> Établissement</span>
+          <span><i class="legend-year" aria-hidden="true"></i> Année</span>
+          <span><i class="legend-class" aria-hidden="true"></i> Classe</span>
+          <span><i class="legend-person" aria-hidden="true"></i> Ancien élève</span>
+        </div>
+      </section>
+
+      <aside class="right studio-panel" id="detail" aria-live="polite" tabindex="-1"></aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jadis · Démo scolaire</span>
+    <nav aria-label="Informations légales">
+      <a href="conditions.html">Conditions d’utilisation</a>
+      <a href="confidentialite.html">Confidentialité</a>
+    </nav>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

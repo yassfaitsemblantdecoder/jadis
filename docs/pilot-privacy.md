@@ -26,6 +26,10 @@ Pour chaque traitement, le registre de conservation doit préciser le point de d
 4. Lors d’un effacement, vérifier le compte Auth et les sessions, les contenus liés, les anciennes autorisations et les archives techniques. Le schéma actuel supprime les signalements créés par un compte supprimé et retire la référence au compte dans les signalements qui le visent. Tester aussi le contenu libre des dossiers visés, les durées résiduelles et le traitement des signalements en cours. Définir comment appliquer à nouveau les suppressions après restauration avant toute remise en service.
 5. Consigner la date et la décision dans un registre restreint. Tester un exercice fictif de bout en bout, notamment le retrait d’une étape visible, l’accès à un échange, l’effacement d’une capsule partagée et une restauration. [RGPD, articles 12 et 15 à 22](https://eur-lex.europa.eu/eli/reg/2016/679/oj) · [CNIL, les droits pour maîtriser vos données personnelles](https://www.cnil.fr/fr/les-droits-pour-maitriser-vos-donnees-personnelles)
 
+### Simulation de purge technique
+
+Sur la cible isolée, le propriétaire de la fonction peut appeler `jadis_private.purge_expired_pilot_data(borne)` avec la borne approuvée. Le résultat contient uniquement trois décomptes. La simulation est le comportement par défaut. L’exécution explicite avec le second paramètre à `false` concerne les invitations expirées jamais consommées et les anciennes fenêtres de limitation terminées. Les comptes, parcours et signalements suivent leurs propres règles de conservation à faire approuver. Consigner le résultat de la simulation et de l’exercice de restauration avant tout usage avec des données réelles.
+
 ## Réception et traitement des signalements
 
 - Nommer un modérateur, un suppléant et la personne chargée des décisions. Le signalement intégré reçoit un motif. Avant le pilote, fournir un canal de recours et un suivi restreint avec référence du dossier, date, priorité, décision, responsable et échéance de conservation. Éviter de copier des messages ou images privés quand une référence interne suffit.

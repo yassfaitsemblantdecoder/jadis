@@ -67,3 +67,17 @@ test('a minimal pilot build rejects external search and unsupported mode values'
     await assert.rejects(readFile(join(output, 'beta-config.js')), { code: 'ENOENT' });
   }
 });
+
+test('the assembled pages limit connections to their intended origins', async t => {
+  const { output, result } = await build(t, 'https://jadis-fixture.example.test', 'sb_publishable_fixture', '', 'true');
+  assert.equal(result.status, 0, result.stderr);
+  const beta = await readFile(join(output, 'beta.html'), 'utf8');
+  assert.match(beta, /connect-src 'self' https:\/\/jadis-fixture\.example\.test/);
+  assert.doesNotMatch(beta, /connect-src[^"]+data\.education\.gouv\.fr/);
+  const demo = await readFile(join(output, 'index.html'), 'utf8');
+  assert.match(demo, /connect-src 'self' https:\/\/data\.education\.gouv\.fr/);
+  for (const page of ['conditions.html', 'confidentialite.html']) {
+    const contents = await readFile(join(output, page), 'utf8');
+    assert.match(contents, /script-src 'none'; connect-src 'none'/);
+  }
+});

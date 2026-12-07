@@ -1,9 +1,9 @@
-import { copyFile, mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const staticFiles = [
-  'index.html', 'style.css', 'app.js', 'matching.js', 'directory.js', 'classes.js',
-  'beta.html', 'beta.js', 'timeline.js', 'capsules.js', 'pilot-school.js',
+  'style.css', 'atlas.css', 'beta-ui.css', 'app.js', 'matching.js', 'directory.js', 'classes.js',
+  'beta.js', 'timeline.js', 'capsules.js', 'pilot-school.js',
 ];
 
 const url = process.env.JADIS_SUPABASE_URL?.trim();
@@ -37,8 +37,40 @@ if (url || publishableKey) {
   };
 }
 
+const directoryHosts = ['https://data.education.gouv.fr', 'https://data.enseignementsup-recherche.gouv.fr'];
+const pages = [
+  { file: 'index.html', script: true, connections: directoryHosts },
+  { file: 'beta.html', script: true, connections: [
+    ...(config ? [config.url] : []),
+    ...(config?.externalDirectory ? directoryHosts : []),
+  ] },
+  { file: 'conditions.html', script: false, connections: [] },
+  { file: 'confidentialite.html', script: false, connections: [] },
+];
+
+function securityMeta({ script, connections }) {
+  const policy = [
+    "default-src 'none'",
+    "base-uri 'none'",
+    "form-action 'self'",
+    "style-src 'self'",
+    "img-src 'self' data:",
+    "script-src " + (script ? "'self'" : "'none'"),
+    "connect-src " + (script ? ["'self'", ...connections].join(' ') : "'none'"),
+  ].join('; ');
+  const safePolicy = policy.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+  return '\n  <meta http-equiv="Content-Security-Policy" content="' + safePolicy
+    + '">\n  <meta name="referrer" content="no-referrer">';
+}
+
 const output = resolve(process.argv[2] ?? 'site');
 await mkdir(output, { recursive: true });
-await Promise.all(staticFiles.map(file =>
-  copyFile(new URL('../' + file, import.meta.url), resolve(output, file))));
+await Promise.all([
+  ...staticFiles.map(file => copyFile(new URL('../' + file, import.meta.url), resolve(output, file))),
+  ...pages.map(async page => {
+    const source = await readFile(new URL('../' + page.file, import.meta.url), 'utf8');
+    if (!source.includes('<head>')) throw Error('Missing document head in ' + page.file);
+    await writeFile(resolve(output, page.file), source.replace('<head>', '<head>' + securityMeta(page)));
+  }),
+]);
 await writeFile(resolve(output, 'beta-config.js'), 'export const betaConfig = ' + JSON.stringify(config) + ';\n');

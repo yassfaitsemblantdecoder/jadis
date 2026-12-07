@@ -100,6 +100,8 @@ psql < supabase/tests/bootstrap.sql
 psql < supabase/tests/auth-claims.sql
 apply_migrations postgres
 psql < supabase/tests/foundation.sql
+psql < supabase/tests/security-hardening.sql
+psql < supabase/tests/data-minimization.sql
 
 stage_fixture() {
   local source="$1"
@@ -133,6 +135,8 @@ docker exec "$container" createdb -U postgres foundation_restore
 docker exec "$container" pg_dump -U postgres --no-password postgres |
   psql --quiet -d foundation_restore
 psql -d foundation_restore < supabase/tests/foundation.sql
+psql -d foundation_restore < supabase/tests/security-hardening.sql
+psql -d foundation_restore < supabase/tests/data-minimization.sql
 psql -d foundation_restore < supabase/tests/directory-staging.sql
 psql -d foundation_restore < supabase/tests/directory-promotion.sql
 psql -d foundation_restore < supabase/tests/directory-admission.sql
